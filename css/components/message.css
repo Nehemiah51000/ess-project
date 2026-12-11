@@ -1,0 +1,29 @@
+/* The headline message. Words reveal one by one using the --i index. */
+
+.message {
+  margin: 0;
+  max-width: 13em;
+  font-size: clamp(2.1rem, 7.5vw, 4.2rem);
+  font-weight: 500;
+  line-height: 1.18;
+  letter-spacing: 0.01em;
+}
+
+.message__word {
+  display: inline-block;
+  opacity: 0;
+  filter: blur(14px);
+  transform: translateY(24px) scale(0.92);
+  animation: word-reveal var(--t-word-duration) var(--ease-out) forwards;
+  animation-delay: calc(var(--t-start) + var(--i) * var(--t-word-step));
+}
+
+.message__word--emphasis {
+  color: var(--accent);
+  font-style: italic;
+  text-shadow: 0 0 30px var(--accent);
+}
+
+@keyframes word-reveal {
+  to { opacity: 1; filter: blur(0); transform: none; }
+}

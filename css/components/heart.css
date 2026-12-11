@@ -1,0 +1,14 @@
+/* Small heart that appears once the message has finished revealing. */
+
+.heart {
+  width: 28px;
+  height: 28px;
+  fill: var(--accent);
+  animation:
+    fade-in 0.8s var(--ease-out) var(--t-sign-off) both,
+    heartbeat 1.8s ease-in-out calc(var(--t-sign-off) + 1s) infinite;
+}
+
+@keyframes heartbeat {
+  50% { transform: scale(1.22); }
+}

@@ -1,0 +1,57 @@
+/*
+ * Hint: an informational note, deliberately NOT styled like a button.
+ * No border, shadow, uppercase or pointer cursor; it ignores pointer events.
+ * The pulsing dot is the universal "touch point" glyph.
+ */
+
+.hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin: 0;
+  padding: 0.55rem 1.2rem 0.55rem 1rem;
+  border-radius: 999px;
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  color: var(--ink-muted);
+  font-size: 1.1rem;
+  font-style: italic;
+  line-height: 1;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  animation: fade-in 0.9s var(--ease-out) calc(var(--t-sign-off) + 0.5s) both;
+}
+
+.hint__touch {
+  position: relative;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.hint__touch::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--accent);
+  border-radius: 50%;
+  animation: touch-ripple 2.2s ease-out infinite;
+}
+
+@keyframes touch-ripple {
+  from { transform: scale(1);   opacity: 0.9; }
+  to   { transform: scale(3.4); opacity: 0; }
+}
+
+/* Applied by js/components/hint.js after the first tap. */
+.hint.is-dismissed {
+  animation: hint-out 0.6s var(--ease-out) forwards;
+}
+
+@keyframes hint-out {
+  from { opacity: 1; transform: none; }
+  to   { opacity: 0; transform: translateY(6px); }
+}

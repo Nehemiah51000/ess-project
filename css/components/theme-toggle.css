@@ -1,0 +1,42 @@
+/* Round glass button, top right. Icon swaps with the active theme. */
+
+.theme-toggle {
+  position: fixed;
+  z-index: 5;
+  top: calc(16px + env(safe-area-inset-top, 0px));
+  right: 16px;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: 1px solid var(--glass-border);
+  border-radius: 50%;
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  color: var(--ink);
+  cursor: pointer;
+  opacity: 0.85;
+  transition: opacity 0.2s;
+}
+
+.theme-toggle:hover { opacity: 1; }
+
+.theme-toggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.theme-toggle__icon {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+
+/* Show the icon for the theme you would switch TO. */
+html[data-theme="dark"]  .theme-toggle__icon--moon,
+html[data-theme="light"] .theme-toggle__icon--sun { display: none; }
